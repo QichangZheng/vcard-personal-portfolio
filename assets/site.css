@@ -194,6 +194,22 @@ html.pinned .chapter { display: none; }
   html.pinned .links a, html.pinned .links .thumb { width: 30px; }
   html.pinned .nav .mark { left: 16px; }
 }
+/* Chinese: the bar is a little wider and its words lie flat, each on one line (owner, 2026-12-01: stacked one
+   character over the other, a word read as broken in two). English words keep running down the bar. */
+html[data-lang="zh"].pinned .links { width: 58px; }
+html[data-lang="zh"].pinned .links a, html[data-lang="zh"].pinned .links .thumb { width: 48px; }
+html[data-lang="zh"].pinned .links a { padding: 10px 0; letter-spacing: .06em; }
+html[data-lang="zh"].pinned .links a.sub { padding: 6px 0; letter-spacing: 0; }
+html[data-lang="zh"].pinned .links .t { writing-mode: horizontal-tb; }
+/* (narrower windows have a narrower gutter between the bar and the text: the bar gives some back) */
+@media (max-width: 1439px) {
+  html[data-lang="zh"].pinned .links { width: 52px; }
+  html[data-lang="zh"].pinned .links a, html[data-lang="zh"].pinned .links .thumb { width: 44px; }
+}
+@media (max-width: 1279px) {
+  html[data-lang="zh"].pinned .links { left: 8px; width: 48px; }
+  html[data-lang="zh"].pinned .links a, html[data-lang="zh"].pinned .links .thumb { width: 40px; }
+}
 
 .chapter {
   position: fixed; z-index: 29;
