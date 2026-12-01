@@ -1825,6 +1825,7 @@ g.HeroDraw = { mount: mount, play: play, finish: finish, seek: seek, setLang: se
   // slow at both ends and quicker in the middle (the owner's call: no corner in the path)
   let gliding = false;
   const GLIDE_MS = 1300;
+  const NEAR_MS = 450;   // how long before the name lands the drawing starts (owner, 2026-12-01: it came a little late)
   const textRange = document.createRange();
   function textBox(el) { textRange.selectNodeContents(el); return textRange.getBoundingClientRect(); }
   // an empty inline-block sits with its bottom on the line's baseline
@@ -1883,7 +1884,7 @@ g.HeroDraw = { mount: mount, play: play, finish: finish, seek: seek, setLang: se
 
   // three lines typed out; then everything but the name leaves and the name travels (and grows)
   // into the hero title
-  function playTypeIntro(onMove, onDone) {
+  function playTypeIntro(onMove, onDone, onNear) {
     const zh = lang() === 'zh';
     const block = introEl.querySelector('.typer');
     const rows = Array.from(block.querySelectorAll('.ty'));
@@ -1946,7 +1947,9 @@ g.HeroDraw = { mount: mount, play: play, finish: finish, seek: seek, setLang: se
       chars.forEach((c) => c.el.classList.add('on'));
       chars[chars.length - 1].el.after(caret);
       block.classList.remove('typing');
-      timers.push(window.setTimeout(move, hold == null ? 750 : hold));
+      // (owner, 2026-12-01: a shorter wait between the last typed letter and the name setting off: 750 -> 480 here,
+      // and the name leaves 300 ms into the lines' fade instead of 380)
+      timers.push(window.setTimeout(move, hold == null ? 480 : hold));
     }
     function move() {
       if (moving) return;
@@ -1970,8 +1973,10 @@ g.HeroDraw = { mount: mount, play: play, finish: finish, seek: seek, setLang: se
         introEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: 'cubic-bezier(.4, 0, .25, 1)', fill: 'forwards' }).finished.then(onDone, onDone);
         return;
       }
-      introEl.querySelector('.curtain').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 460, easing: 'ease', fill: 'forwards' });
-      glide(from, to, 380, onDone);
+      introEl.querySelector('.curtain').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, delay: 380, easing: 'ease', fill: 'forwards' });
+      glide(from, to, 300, onDone);
+      // the drawing starts a little before the name lands (the curtain is all but gone by then)
+      if (onNear) window.setTimeout(onNear, 300 + GLIDE_MS - NEAR_MS);
     }
     timers.push(window.setTimeout(tick, 350));
     introNext = () => { if (!typed) finish(300); else move(); };  // input completes the lines and moves on
@@ -2167,8 +2172,14 @@ g.HeroDraw = { mount: mount, play: play, finish: finish, seek: seek, setLang: se
     introEl.remove();
     const alt = document.querySelector('#name .alt');
     if (alt && canAnimate()) alt.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: EASE });
-    // the name has landed: now the drawing is drawn, product by product (on narrow screens the film's cover is)
-    sketchAll(0.1, true);
+    heroDraw();
+  }
+  // the drawing is drawn as the name comes in to land (on narrow screens the film's cover is); once
+  let heroSketched = false;
+  function heroDraw() {
+    if (heroSketched) return;
+    heroSketched = true;
+    sketchAll(0, true);
     markDrawn();
     settleLater(600);
     drawHero(0);
@@ -2182,7 +2193,7 @@ g.HeroDraw = { mount: mount, play: play, finish: finish, seek: seek, setLang: se
     first.classList.add('is-in');
     // the rest of the hero arrives while the name moves; the drawing waits for the name to land (introDone)
     const onMove = () => { root.classList.add('intro-out'); };
-    playTypeIntro(onMove, introDone);
+    playTypeIntro(onMove, introDone, () => { if (introOn && active === scenes[0] && window.scrollY <= 2) heroDraw(); });
   } else {
     if (pinned) zoomIn(first, 0.96, 150, 1200);
     else reveal(first, true, 150);
