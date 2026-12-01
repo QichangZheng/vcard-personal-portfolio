@@ -2033,8 +2033,12 @@ g.HeroDraw = { mount: mount, play: play, finish: finish, seek: seek, setLang: se
   // four at once too fast)
   // (owner, later the same day: still slow; the whole framework, the team and the three empty frames, is drawn at once,
   // the threads grow as it closes, and the build that follows is what shows the team driving the development)
-  const PHASE = { team: 0, built: 0.7, nac: 0, sbx: 0, fw: 0 };
-  const THREAD_GROW = 0.9;
+  // (owner, 2026-12-01: the framework is drawn a little slower, 1.6 s from the first stroke to the page settling instead
+  // of 1.4: every time of the first screen's drawing times HERO_PACE. The pieces the team then delivers are drawn at the
+  // same pace: site.css .pc.on, gen.py BUILD)
+  const HERO_PACE = 1.165;
+  const PHASE = { team: 0, built: 0.7 * HERO_PACE, nac: 0, sbx: 0, fw: 0 };
+  const THREAD_GROW = 0.9 * HERO_PACE;
   function phaseOf(el) {
     const grp = el.closest('.grp');
     const c = grp ? grp.classList : null;
@@ -2063,10 +2067,10 @@ g.HeroDraw = { mount: mount, play: play, finish: finish, seek: seek, setLang: se
       let dur = bound ? 3.2 : Math.min(2.2, Math.max(1.2, it.len / PEN_SPEED));
       let t = t0 + it.tier + it.jitter;
       if (ordered) {
-        dur = bound ? 0.8 : it.phase === 'built' ? 0.75 : Math.min(0.7, Math.max(0.45, it.len / (PEN_SPEED * 2)));
+        dur = HERO_PACE * (bound ? 0.8 : it.phase === 'built' ? 0.75 : Math.min(0.7, Math.max(0.45, it.len / (PEN_SPEED * 2))));
         // within a block: its frame first, then its picture, the road through it last
         const tier = bound || it.phase === 'built' ? 0 : it.el.classList.contains('e') ? 0.4 : 0.22;
-        t = t0 + PHASE[it.phase] + tier + it.jitter * (it.phase === 'built' ? 1.6 : 0.7);
+        t = t0 + PHASE[it.phase] + HERO_PACE * (tier + it.jitter * (it.phase === 'built' ? 1.6 : 0.7));
       }
       it.t = t;
       it.end = t + dur;
@@ -2093,8 +2097,8 @@ g.HeroDraw = { mount: mount, play: play, finish: finish, seek: seek, setLang: se
     const boxes = items.filter((it) => !it.el.classList.contains('e') || it.el.classList.contains('bound'));
     svg.querySelectorAll('.lbl, .dash:not(.bound), .span, .leds, .acct-name').forEach((el) => {
       let when = t0 + 1.8;
-      if (ordered && el.classList.contains('e')) when = t0 + PHASE[phaseOf(el)] + (phaseOf(el) === 'built' ? -0.1 : 0.4);
-      if (ordered && el.classList.contains('end')) when = t0 + PHASE.fw + 1.5;   // (where the road leads: named once the road is there)
+      if (ordered && el.classList.contains('e')) when = t0 + PHASE[phaseOf(el)] + (phaseOf(el) === 'built' ? -0.1 : 0.4 * HERO_PACE);
+      if (ordered && el.classList.contains('end')) when = t0 + PHASE.fw + 1.5 * HERO_PACE;   // (where the road leads: named once the road is there)
       if (!el.classList.contains('e')) {
         const b = el.getBBox();
         const cx = b.x + b.width / 2;

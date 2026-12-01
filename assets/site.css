@@ -1152,8 +1152,8 @@ html[data-lang="zh"] .diagram .lbl.pname { font-family: var(--font-zh); }   /* (
 html.hero-build .backdrop .pc:not(.on) .draw { stroke-dasharray: 1 !important; stroke-dashoffset: 1 !important; transition: none !important; }
 html.hero-build .backdrop .pc:not(.on) :is(.n, .e) { fill-opacity: 0 !important; }
 html.hero-build .backdrop .pc:not(.on) :is(.dash, .lbl) { opacity: 0 !important; transition: none !important; }
-html.hero-build .backdrop .pc.on .draw { stroke-dasharray: 1 !important; stroke-dashoffset: 0 !important; transition: stroke-dashoffset .75s cubic-bezier(.3, 0, .2, 1), fill-opacity .5s var(--ease) .3s, fill .5s var(--ease) .3s !important; }
-html.hero-build .backdrop .pc.on :is(.dash, .lbl) { opacity: 1 !important; transition: opacity .5s var(--ease) .35s !important; }
+html.hero-build .backdrop .pc.on .draw { stroke-dasharray: 1 !important; stroke-dashoffset: 0 !important; transition: stroke-dashoffset .87s cubic-bezier(.3, 0, .2, 1), fill-opacity .58s var(--ease) .35s, fill .58s var(--ease) .35s !important; }
+html.hero-build .backdrop .pc.on :is(.dash, .lbl) { opacity: 1 !important; transition: opacity .58s var(--ease) .41s !important; }
 /* (on the first screen the threads grow from the team up to the products: revealed from the bottom, site.js sets when) */
 .js .backdrop .g-built { clip-path: inset(100% -12px -12px -12px); }
 .js.drawn .backdrop .g-built { clip-path: inset(-12px); transition: clip-path var(--bt, .9s) cubic-bezier(.45, 0, .55, 1) var(--bd, 1.5s), opacity .9s var(--ease); }
