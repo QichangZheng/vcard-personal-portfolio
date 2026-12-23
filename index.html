@@ -70,9 +70,9 @@
             <span class="zh">AI Agent <span class="nw">平台核心开发者</span>，现居上海</span>
           </p>
           <ul class="proof r">
-            <li><b>41<i aria-hidden="true"> → </i><span class="sr"> to </span>378</b><span class="en">merged pull requests a month</span><span class="zh">个人月均合入 PR</span></li>
-            <li><b>14<i aria-hidden="true"> → </i><span class="sr"> to </span>78</b><span class="en">features shipped a month</span><span class="zh">月均交付功能</span></li>
-            <li><b>81</b><span class="en">agents running each day across the platform (median)</span><span class="zh">全平台每天运行的 Agent（中位）</span></li>
+            <li><b>41<i aria-hidden="true"> → </i><span class="sr"> to </span>552</b><span class="en">merged pull requests a month</span><span class="zh">个人月均合入 PR</span></li>
+            <li><b>14<i aria-hidden="true"> → </i><span class="sr"> to </span>117</b><span class="en">features shipped a month</span><span class="zh">月均交付功能</span></li>
+            <li><b>81</b><span class="en">agents running daily, platform-wide (median)</span><span class="zh">全平台每天运行的 Agent（中位）</span></li>
           </ul>
           <p class="proof-note r"><span class="en">Since I started working through Agent Team, the platform I built</span><span class="zh">用上自己做的 Agent Team 之后</span></p>
           <p class="hero-cta r"><button type="button" class="film-btn sm" data-film aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.2v9.6L13 8z"/></svg><span class="en">The film 2:22 (Chinese captions)</span><span class="zh">介绍短片 2:22</span></button></p>
@@ -104,8 +104,8 @@
             <span class="zh">我还独立开发了一个分布式的多 Agent 协作平台，我的所有 Agent 都在这个平台上调度协作；平台已开放给团队成员使用，每人一个平台托管的隔离容器。</span>
           </p>
           <p class="stats r">
-            <span class="en">With it, in the past month: about 1.75 million new lines of code including tests, and 111 features shipped.</span>
-            <span class="zh">近一月借助它新增代码约 175 万行（含测试），上线新功能 <span class="nw">111 项</span>。</span>
+            <span class="en">With it, in the past three months: about 4.2 million new lines including tests, and 400+ features shipped.</span>
+            <span class="zh">近三月借助它新增代码约 420 万行（含测试），上线新功能 <span class="nw">400+ 项</span>。</span>
           </p>
           <p class="r">
             <span class="en">Before that I was an AI Scientist at Devz AI in the US, working on enterprise agents, a general-purpose web agent, and fine-tuned domain LLMs.</span>
@@ -140,10 +140,10 @@
             <h3 id="w2-h" class="r">North Sandbox</h3>
             <p class="line r"><span class="en">An agent sandbox service for model training and RL: claimed in milliseconds, at very high concurrency.</span><span class="zh">毫秒级认领、面向模型训练与 RL 的超高并发 Agent 沙箱服务。</span></p>
             <ul>
-              <li class="r"><span class="en">E2B-compatible: point the official SDK at it and it runs; per-template warm pools make claiming a sandbox take milliseconds, 20x faster.</span><span class="zh">兼容 E2B 协议：官方 SDK 换地址即可接入；按模板建预热池，沙箱毫秒级认领，提速 20 倍。</span></li>
-              <li class="r"><span class="en">A high-density sandbox built after the DSec paper: one bare-metal host carries 3x as many sandboxes, with 1,250+ running at once on a single machine in tests.</span><span class="zh">参考 DSec 论文构建高密度沙箱：同一裸金属可承载的沙箱数提升 3 倍，单台实测同时运行 1250+ 个。</span></li>
-              <li class="r"><span class="en">Shared storage: OverlayFS and EROFS share and assemble image layers, cutting storage for a batch of templates to a tenth; layers are read on demand, saving 90% of disk and bandwidth.</span><span class="zh">存储共享：OverlayFS 和 EROFS 负责镜像层共享和组装，同批模板存储降至 1/10；镜像层按需读取，节省 90% 磁盘和带宽。</span></li>
-              <li class="r"><span class="en">Shared memory: sandboxes read the host's pmem directly over DAX, cutting host memory overhead by 85%; end to end on SWE-bench, memory use drops 45%.</span><span class="zh">内存共享：沙箱经 DAX 直读宿主 pmem 内存，宿主内存开销降低 85%，SWE-bench 端到端实测内存用量降低 45%。</span></li>
+              <li class="r"><span class="en">Works with the official E2B SDK. Warm pools hand out a sandbox in milliseconds, 20x faster; memory snapshots cut heavy starts, such as chip simulation, from 50 seconds to about 1.</span><span class="zh">兼容 E2B 协议：官方 SDK 换地址即可接入；按模板建预热池，沙箱毫秒级认领，提速 20 倍；从模板的内存快照直接恢复，芯片仿真等重型环境的启动由约 50 秒降至 1 秒左右。</span></li>
+              <li class="r"><span class="en">A high-density sandbox built after the DSec paper: one bare-metal host carries 3x as many sandboxes, with 1,250+ running at once in tests.</span><span class="zh">参考 DSec 论文构建高密度沙箱：同一裸金属可承载的沙箱数提升 3 倍，单台实测同时运行 1250+ 个。</span></li>
+              <li class="r"><span class="en">Shared storage: OverlayFS and EROFS share image layers, cutting storage for a batch of templates to a tenth; layers load on demand, saving 90% of disk and bandwidth.</span><span class="zh">存储共享：OverlayFS 和 EROFS 负责镜像层共享和组装，同批模板存储降至 1/10；镜像层按需读取，节省 90% 磁盘和带宽。</span></li>
+              <li class="r"><span class="en">Shared memory: sandboxes read the host's pmem directly over DAX, cutting host memory overhead by 85% and memory use on SWE-bench by 45%.</span><span class="zh">内存共享：沙箱经 DAX 直读宿主 pmem 内存，宿主内存开销降低 85%，SWE-bench 端到端实测内存用量降低 45%。</span></li>
             </ul>
           </div>
         </div>
@@ -173,11 +173,12 @@
             <p class="line r"><span class="en">A platform that schedules many agents across machines to work in parallel.</span><span class="zh">分布式调度多 Agent <span class="nw">并行协作</span>的平台。</span></p>
             <p class="film-cta r"><button type="button" class="film-btn" data-film aria-haspopup="dialog"><svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.2v9.6L13 8z"/></svg><span class="en">The film 2:22 (Chinese captions)</span><span class="zh">介绍短片 2:22</span></button></p>
             <ul>
-              <li class="r"><span class="en">Every user gets an isolated, platform-hosted container with their own credentials and permissions; agents sleep when idle and wake on a message; talk to any agent from the web, the mobile app, Feishu or WeChat.</span><span class="zh">每位用户一个平台托管的隔离容器，凭证与权限按用户隔离；Agent 闲置自动休眠、来消息自动唤醒；网页、手机 App、飞书和微信都能直接和某个 Agent 对话。</span></li>
-              <li class="r"><span class="en">An account pool routes each agent across many Claude accounts by cache hits and remaining quota; builds and tests go over SSH to compute machines.</span><span class="zh">号池统一管理多个 Claude 账号，按缓存命中和各账号额度用量自动路由 Agent；编译、测试等重活经 SSH 交给计算机器。</span></li>
+              <li class="r"><span class="en">A board tracks each large task; agents take subtasks by module, build in parallel, and message each other.</span><span class="zh">以看板统筹大型任务，进展清晰；各 Agent 按模块分领子任务，并行开发、通讯协作。</span></li>
+              <li class="r"><span class="en">Every user gets an isolated container with their own credentials; agents sleep when idle and wake on a message from web, mobile, Feishu or WeChat.</span><span class="zh">每位用户一个平台托管的隔离容器，凭证与权限按用户隔离；Agent 闲置自动休眠、来消息自动唤醒；网页、手机 App、飞书和微信都能直接和某个 Agent 对话。</span></li>
+              <li class="r"><span class="en">An account pool routes agents across many Claude accounts by cache hits and quota; builds run on compute machines.</span><span class="zh">号池统一管理多个 Claude 账号，按缓存命中和各账号额度用量自动路由 Agent；编译、测试等重活经 SSH 交给计算机器。</span></li>
               <li class="r"><span class="en">Nothing counts as done until a second agent has tried, end to end, to prove it broken.</span><span class="zh">每项改动都要经另一个 Agent 端到端对抗验证，证伪不了才算完成。</span></li>
             </ul>
-            <p class="fine r"><span class="en">5,400+ commits and about 1.43 million lines in the platform itself · implemented free-page return for macOS VMs in <a href="https://github.com/libkrun/libkrun">libkrun</a> (2.8k stars), merged upstream</span><span class="zh">平台自身 5,400+ 次提交、约 143 万行 · 为 <a href="https://github.com/libkrun/libkrun">libkrun</a>（2.8k star）实现 macOS 虚拟机空闲内存归还，已合入上游</span></p>
+            <p class="fine r"><span class="en">8,300+ commits, about 1.86 million lines · free-page return for macOS VMs in <a href="https://github.com/libkrun/libkrun">libkrun</a> (3k stars), merged upstream</span><span class="zh">平台自身 8,300+ 次提交、约 186 万行 · 为 <a href="https://github.com/libkrun/libkrun">libkrun</a>（3k star）实现 macOS 虚拟机空闲内存归还，已合入上游</span></p>
           </div>
         </div>
       </section>
